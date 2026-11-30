@@ -37,7 +37,11 @@ label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; margin
 .empty { color: var(--muted); font-size: 13px; padding: 8px 0; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 12px 0; }
 .stats .card b { font-size: 18px; }
-.kanban { display: grid; grid-template-columns: repeat(8, minmax(200px, 1fr)); gap: 10px; overflow-x: auto; padding-bottom: 8px; }
+.kanban { display: grid; grid-template-columns: repeat(8, 280px); gap: 10px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; }
+.funnel-row { align-items: center; margin-bottom: 8px; }
+.funnel-label { width: 220px; font-size: 14px; }
+.funnel-bar { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.funnel-bar > div { height: 100%; background: var(--accent); }
 .column { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; min-height: 200px; }
 .col-head { display: flex; flex-direction: column; gap: 2px; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
 .deal { display: block; border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin-bottom: 8px; background: var(--bg); }

@@ -23,6 +23,7 @@ export default function DealCard() {
   const [error, setError] = useState<string | null>(null);
   const [amount, setAmount] = useState('');
   const [method, setMethod] = useState('kaspi');
+  const [newAmount, setNewAmount] = useState('');
 
   async function load() {
     const { data, error } = await supabase
@@ -46,6 +47,14 @@ export default function DealCard() {
   async function setStage(stage: StageId) {
     const { error } = await supabase.from('deals').update({ stage, stage_changed_at: new Date().toISOString() }).eq('id', id!);
     if (error) setError(error.message); else load();
+  }
+
+  async function saveAmount(e: React.FormEvent) {
+    e.preventDefault();
+    const n = Number(newAmount);
+    if (!Number.isInteger(n) || n < 0) { setError('Сумма — целое число от 0'); return; }
+    const { error } = await supabase.from('deals').update({ amount_total: n }).eq('id', id!);
+    if (error) setError(error.message); else { setNewAmount(''); load(); }
   }
 
   async function addPayment(e: React.FormEvent) {
@@ -78,6 +87,11 @@ export default function DealCard() {
       </div>
       <div className="card">
         <div className="muted small">Этап: {stageTitle(deal.stage)}</div>
+        <form className="row" onSubmit={saveAmount}>
+          <input type="number" min={0} placeholder={`Сумма сделки, ₸ (сейчас ${deal.amount_total})`} value={newAmount} onChange={(e) => setNewAmount(e.target.value)} />
+          <button type="submit">Сохранить сумму</button>
+          <span className="muted small">Сумму меняет владелец или администратор</span>
+        </form>
         {next && !deal.lost && <button onClick={() => setStage(next.id)}>Далее → {next.title}</button>}
         <select value={deal.stage} onChange={(e) => setStage(e.target.value as StageId)}>
           {STAGES.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}

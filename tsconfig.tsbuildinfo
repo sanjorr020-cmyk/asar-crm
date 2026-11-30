@@ -1,1 +1,1 @@
-{"root":["./src/App.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/lib/supabase.ts","./src/pages/Clients.tsx","./src/pages/DealCard.tsx","./src/pages/Deals.tsx","./src/pages/Login.tsx","./src/pages/Today.tsx","./vite.config.ts"],"version":"5.9.3"}
+{"root":["./src/App.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/lib/supabase.ts","./src/pages/Clients.tsx","./src/pages/Dashboard.tsx","./src/pages/DealCard.tsx","./src/pages/Deals.tsx","./src/pages/Login.tsx","./src/pages/Today.tsx","./vite.config.ts"],"version":"5.9.3"}

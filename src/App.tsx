@@ -7,6 +7,7 @@ import Deals from './pages/Deals';
 import DealCard from './pages/DealCard';
 import Clients from './pages/Clients';
 import Today from './pages/Today';
+import Dashboard from './pages/Dashboard';
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(null);
@@ -46,6 +47,7 @@ export default function App() {
       <nav className="sidebar">
         <div className="brand">Asar CRM</div>
         <NavLink to="/today">Сегодня</NavLink>
+        <NavLink to="/dashboard">Дашборд</NavLink>
         <NavLink to="/deals">Сделки</NavLink>
         <NavLink to="/clients">Клиенты</NavLink>
         <button className="ghost logout" onClick={() => supabase.auth.signOut()}>Выйти</button>
@@ -54,6 +56,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/today" replace />} />
           <Route path="/today" element={<Today />} />
+          <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/deals" element={<Deals />} />
           <Route path="/deals/:id" element={<DealCard />} />
           <Route path="/clients" element={<Clients />} />
