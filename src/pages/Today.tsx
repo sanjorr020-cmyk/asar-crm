@@ -62,7 +62,7 @@ export default function Today() {
 
 function DealLine({ d }: { d: Row }) {
   return (
-    <Link to={`/deals/${d.id}`} className="line">
+    <Link to={`/crm/deals/${d.id}`} className="line">
       <span>#{d.number} · {d.clients?.name ?? '—'}</span>
       <span className="muted small">{d.funnel_stages?.name ?? '—'} · {daysSince(d.stage_changed_at)} дн.</span>
     </Link>

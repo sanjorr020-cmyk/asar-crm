@@ -27,7 +27,7 @@ export default function Measurements() {
           {rows.map((r) => (
             <tr key={r.id}>
               <td>{fmtDateTime(r.starts_at)}</td>
-              <td>{r.deals ? <Link to={`/deals/${r.deals.id}`}>#{r.deals.number}</Link> : '—'}</td>
+              <td>{r.deals ? <Link to={`/crm/deals/${r.deals.id}`}>#{r.deals.number}</Link> : '—'}</td>
               <td>{r.deals?.clients?.name ?? '—'}</td>
               <td>{r.users?.full_name ?? 'Не назначен'}</td>
               <td>{STATUS[r.status] ?? r.status}</td>

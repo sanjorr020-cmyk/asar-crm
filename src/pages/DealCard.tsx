@@ -95,7 +95,7 @@ export default function DealCard() {
 
   return (
     <div>
-      <Link to="/deals" className="muted">← Сделки</Link>
+      <Link to="/crm/deals" className="muted">← Сделки</Link>
       <h1>Сделка #{deal.number} · {deal.clients?.name}</h1>
       <div className="muted">{deal.clients?.phone} · {deal.properties?.address}{deal.properties?.district ? ` · ${deal.properties.district}` : ''}</div>
 

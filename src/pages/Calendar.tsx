@@ -34,7 +34,7 @@ export default function Calendar() {
         {items.length === 0 && <div className="muted">На ближайшие 14 дней ничего не запланировано</div>}
         {items.map((it) => (
           <div key={it.id} className="line">
-            <span>{fmtDateTime(it.starts_at)} · {it.kind} · <Link to={`/deals/${it.dealId}`}>#{it.dealNumber}</Link></span>
+            <span>{fmtDateTime(it.starts_at)} · {it.kind} · <Link to={`/crm/deals/${it.dealId}`}>#{it.dealNumber}</Link></span>
             <span className="muted small">{it.who}</span>
           </div>
         ))}

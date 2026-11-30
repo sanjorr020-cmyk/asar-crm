@@ -10,6 +10,7 @@ export type Stage = {
   is_success: boolean;
   is_failure: boolean;
   required: string[];
+  color: string;
 };
 
 export async function loadFunnels(): Promise<Funnel[]> {
@@ -21,7 +22,7 @@ export async function loadFunnels(): Promise<Funnel[]> {
 export async function loadStages(funnelId: string): Promise<Stage[]> {
   const { data, error } = await supabase
     .from('funnel_stages')
-    .select('id, funnel_id, key, name, sort, is_success, is_failure, required')
+    .select('id, funnel_id, key, name, sort, is_success, is_failure, required, color')
     .eq('funnel_id', funnelId)
     .is('deleted_at', null)
     .order('sort');
