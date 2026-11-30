@@ -102,15 +102,31 @@ function NewDeal({ onCreated }: { onCreated: () => void }) {
   async function create(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    const { data: client, error: cErr } = await supabase
-      .from('clients')
-      .upsert({ name, phone }, { onConflict: 'phone' })
-      .select('id')
-      .single();
-    if (cErr || !client) { setError(cErr?.message ?? 'Ошибка клиента'); return; }
+    const cleanName = name.trim();
+    const cleanPhone = phone.replace(/[\s()-]/g, '');
+    const cleanAddress = address.trim();
+    if (!/^\+?[0-9]{10,15}$/.test(cleanPhone)) { setError('Телефон: от 10 до 15 цифр, можно с +'); return; }
+    if (cleanName.length < 1 || cleanName.length > 100) { setError('Имя: от 1 до 100 символов'); return; }
+    if (cleanAddress.length < 3 || cleanAddress.length > 300) { setError('Адрес: от 3 до 300 символов'); return; }
+
+    // Существующий клиент с тем же телефоном переиспользуется, а не перезаписывается
+    let clientId: string | null = null;
+    const { data: existing } = await supabase.from('clients').select('id').eq('phone', cleanPhone).is('deleted_at', null).maybeSingle();
+    if (existing) {
+      clientId = existing.id;
+    } else {
+      const { data: created, error: cErr } = await supabase
+        .from('clients')
+        .insert({ name: cleanName, phone: cleanPhone })
+        .select('id')
+        .single();
+      if (cErr || !created) { setError(cErr?.message ?? 'Ошибка клиента'); return; }
+      clientId = created.id;
+    }
+    const client = { id: clientId };
     const { data: prop, error: pErr } = await supabase
       .from('properties')
-      .insert({ client_id: client.id, address })
+      .insert({ client_id: client.id, address: cleanAddress })
       .select('id')
       .single();
     if (pErr || !prop) { setError(pErr?.message ?? 'Ошибка адреса'); return; }
@@ -125,9 +141,9 @@ function NewDeal({ onCreated }: { onCreated: () => void }) {
   if (!open) return <button onClick={() => setOpen(true)}>+ Новая сделка</button>;
   return (
     <form className="card inline" onSubmit={create}>
-      <input placeholder="Имя клиента" value={name} onChange={(e) => setName(e.target.value)} required />
-      <input placeholder="Телефон (+7…)" value={phone} onChange={(e) => setPhone(e.target.value)} required />
-      <input placeholder="Адрес" value={address} onChange={(e) => setAddress(e.target.value)} required />
+      <input placeholder="Имя клиента" value={name} maxLength={100} onChange={(e) => setName(e.target.value)} required />
+      <input placeholder="Телефон (+7…)" value={phone} maxLength={20} inputMode="tel" onChange={(e) => setPhone(e.target.value)} required />
+      <input placeholder="Адрес" value={address} maxLength={300} onChange={(e) => setAddress(e.target.value)} required />
       <button type="submit">Создать</button>
       <button type="button" className="ghost" onClick={() => setOpen(false)}>Отмена</button>
       {error && <div className="error">{error}</div>}
