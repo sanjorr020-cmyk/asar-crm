@@ -10,7 +10,7 @@ import AdminSettings from '../components/AdminSettings';
 
 export default function ManagerPage() {
   return (
-    <PinGate title="Очередь заказов: менеджер" storageKey="manager_pin" check={(p) => api.managerList(p).then(() => undefined)}>
+    <PinGate title="Очередь заказов: менеджер" storageKey="manager_pin" remember check={(p) => api.managerList(p).then(() => undefined)}>
       {(pin) => <Manager pin={pin} />}
     </PinGate>
   );
