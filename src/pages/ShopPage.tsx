@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import PinGate from '../components/PinGate';
 import { api, type Order, minutesAgo, timeHM, URGENCY_LABEL } from '../lib/queue';
@@ -69,6 +70,7 @@ function Shop({ pin }: { pin: string }) {
     <div className="shop">
       <div className="shop-head">
         <div className="shop-title">Цех</div>
+        <Link to="/" className="shop-back">К разделам</Link>
         <div className="shop-clock">{clock}</div>
       </div>
       {error && <div className="shop-error" role="alert">{error}</div>}

@@ -30,6 +30,15 @@ button.ghost { background: transparent; border-color: transparent; color: var(--
 .qrow.row-warn { border-left-color: #E0A21C; background: #FFFBEF; }
 .qrow.row-danger { border-left-color: var(--danger); background: #FFF4F2; }
 .meta-row { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+
+/* Общая страница входа */
+.home { max-width: 560px; margin: 48px auto; padding: 0 16px; }
+.home h1 { margin-bottom: 4px; }
+.home-list { display: grid; gap: 12px; margin: 20px 0; }
+.home-item { display: grid; gap: 4px; padding: 16px 18px; background: #fff; border: 1px solid var(--border); border-left: 6px solid var(--link); border-radius: 12px; color: var(--text); text-decoration: none; }
+.home-item:hover { border-color: var(--link); }
+.home-name { font-size: 20px; font-weight: 600; }
+.shop-back { color: #9FB0C4; font-size: 16px; align-self: center; }
 .shop-soon { color: #FF8A7A; font-weight: 600; }
 .urg-label { color: var(--muted); }
 .qrow.row-warn .urg-label { color: var(--warn); font-weight: 600; }

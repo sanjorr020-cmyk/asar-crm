@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { DndContext, closestCenter, PointerSensor, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy, useSortable, arrayMove } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
@@ -63,6 +64,7 @@ function Manager({ pin }: { pin: string }) {
     <div className="mgr">
       <div className="page-head">
         <h1>Очередь заказов</h1>
+        <Link to="/" className="small">К разделам</Link>
         <div className="spacer" />
         <button onClick={() => setSettingsOpen(true)}>Настройки</button>
         <button className="primary" onClick={() => setEditing('new')}>+ Новый заказ</button>
