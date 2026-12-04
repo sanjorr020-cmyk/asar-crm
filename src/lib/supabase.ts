@@ -12,15 +12,3 @@ if (!url || !key) {
 export const supabase = createClient(url, key, {
   auth: { persistSession: true, autoRefreshToken: true },
 });
-
-export function money(v: number | null | undefined) {
-  return new Intl.NumberFormat('ru-RU').format(v ?? 0) + ' ₸';
-}
-
-export function daysSince(iso: string) {
-  return Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000);
-}
-
-export function fmtDateTime(iso: string) {
-  return new Date(iso).toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Almaty' });
-}
