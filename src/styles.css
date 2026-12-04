@@ -74,3 +74,9 @@ button.ghost { background: transparent; border-color: transparent; color: var(--
 .office-item-ready { background: #16755A; font-size: 48px; }
 .office-empty { font-size: 24px; color: #6B7A8C; padding: 10px 0; }
 .office-error { font-size: 26px; color: #FFB4AB; margin-top: 30px; }
+
+.admin-form { display: grid; gap: 12px; }
+.admin-form .row { align-items: flex-end; }
+.admin-form .grow { flex: 1; min-width: 200px; }
+.ok { color: var(--ok); font-size: 14px; }
+.link-code { word-break: break-all; background: #F3F6F9; padding: 2px 6px; border-radius: 6px; }

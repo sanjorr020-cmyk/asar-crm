@@ -6,6 +6,7 @@ import PinGate from '../components/PinGate';
 import OrderModal from '../components/OrderModal';
 import { api, type Order, type OrderInput, URGENCY_LABEL, timeHM } from '../lib/queue';
 import { useQueueSync } from '../lib/hooks';
+import AdminSettings from '../components/AdminSettings';
 
 export default function ManagerPage() {
   return (
@@ -25,6 +26,7 @@ function Manager({ pin }: { pin: string }) {
   const [orders, setOrders] = useState<Order[]>([]);
   const [editing, setEditing] = useState<Order | 'new' | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   const load = useCallback(() => {
     api.managerList(pin).then(setOrders).catch((e: Error) => setError(e.message));
@@ -62,6 +64,7 @@ function Manager({ pin }: { pin: string }) {
       <div className="page-head">
         <h1>Очередь заказов</h1>
         <div className="spacer" />
+        <button onClick={() => setSettingsOpen(true)}>Настройки</button>
         <button className="primary" onClick={() => setEditing('new')}>+ Новый заказ</button>
       </div>
       {error && <div className="error" role="alert">{error}</div>}
@@ -91,6 +94,7 @@ function Manager({ pin }: { pin: string }) {
         </DndContext>
       </section>
 
+      {settingsOpen && <AdminSettings onClose={() => setSettingsOpen(false)} />}
       {editing && <OrderModal order={editing === 'new' ? null : editing} onSave={save} onClose={() => setEditing(null)} />}
     </div>
   );

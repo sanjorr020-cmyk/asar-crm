@@ -72,3 +72,19 @@ export function timeHM(iso: string): string {
 export function minutesAgo(iso: string): number {
   return Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
 }
+
+// Настройки администратора
+export const adminApi = {
+  setupNeeded: () => rpc<boolean>('admin_setup_needed', {}),
+  firstSetup: (pin: string) => rpc<void>('admin_first_setup', { p_pin: pin }),
+  verify: (pin: string) => rpc<boolean>('admin_verify', { p_pin: pin }),
+  changePin: (admin: string, role: 'manager' | 'shop', pin: string) => rpc<void>('settings_change_pin', { p_admin: admin, p_role: role, p_new: pin }),
+  changeOfficeKey: (admin: string, key: string) => rpc<void>('settings_change_office_key', { p_admin: admin, p_new: key }),
+};
+
+// Случайный ключ экрана клиентов (латиница, цифры, - и _)
+export function randomOfficeKey(): string {
+  const bytes = new Uint8Array(24);
+  crypto.getRandomValues(bytes);
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
