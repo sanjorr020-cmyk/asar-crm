@@ -1,2 +1,76 @@
-/* Стили сервиса очереди. Пишутся в следующих шагах. */
-body { margin: 0; font-family: 'Golos Text', system-ui, sans-serif; }
+/* Очередь заказов. Светлый интерфейс для менеджера; тёмные крупные экраны для цеха и клиентов. */
+:root { --bg: #EEF2F4; --surface: #FFFFFF; --border: #DFE5EA; --text: #333B45; --muted: #5E6873; --link: #2066B0; --ok: #16755A; --danger: #B3261E; --warn: #8A5A00; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Golos Text', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.4; }
+h1 { font-size: 24px; margin: 0; font-weight: 600; }
+h2 { font-size: 16px; margin: 0 0 10px; font-weight: 600; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+input, select, textarea, button { font: inherit; color: var(--text); }
+input, select, textarea { padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; width: 100%; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+button { padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border); background: #fff; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+button.primary { background: var(--link); border-color: var(--link); color: #fff; font-weight: 600; }
+button.ghost { background: transparent; border-color: transparent; color: var(--link); }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.error { color: var(--danger); margin: 8px 0; font-size: 14px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.row.end { justify-content: flex-end; }
+.spacer { flex: 1; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+.page-head { display: flex; align-items: center; gap: 12px; margin: 16px 0 14px; }
+.mgr { max-width: 1000px; margin: 0 auto; padding: 0 16px 32px; }
+.page-404 { padding: 40px; }
+.pin-gate { max-width: 340px; margin: 60px auto; display: grid; gap: 12px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* Менеджер: очередь */
+.qrow { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-left: 6px solid #9AA6B2; border-radius: 10px; background: #fff; margin-bottom: 8px; }
+.qrow.row-warn { border-left-color: #E0A21C; background: #FFFBEF; }
+.qrow.row-danger { border-left-color: var(--danger); background: #FFF4F2; }
+.qrow.dragging { box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+.qmain { flex: 1; min-width: 0; }
+.drag-handle { cursor: grab; border: 0; background: transparent; color: var(--muted); padding: 4px 6px; touch-action: none; }
+.ready-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: #EAF7F1; margin-bottom: 8px; }
+
+.modal-backdrop { position: fixed; inset: 0; background: rgba(20,28,40,.4); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 40; }
+.modal { background: #fff; border-radius: 12px; padding: 20px; width: min(560px, 100%); max-height: 92vh; overflow: auto; display: grid; gap: 12px; }
+
+/* Экран цеха: тёмный, крупный, читается с 3–5 метров */
+.shop { min-height: 100vh; background: #0E141C; color: #F3F6F9; padding: 18px 24px 90px; }
+.shop-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #263242; padding-bottom: 10px; margin-bottom: 14px; }
+.shop-title { font-size: 34px; font-weight: 700; }
+.shop-clock { font-size: 34px; font-variant-numeric: tabular-nums; color: #9FB0C4; }
+.shop-row { display: flex; gap: 18px; align-items: center; background: #172131; border: 1px solid #263242; border-left: 10px solid #4B5B70; border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; }
+.shop-row.shop-warn { border-left-color: #E0A21C; }
+.shop-row.shop-danger { border-left-color: #F0371B; background: #2A1A1C; }
+.shop-pos { font-size: 46px; font-weight: 700; min-width: 56px; text-align: center; color: #9FB0C4; }
+.shop-info { flex: 1; min-width: 0; }
+.shop-name { font-size: 30px; font-weight: 700; }
+.shop-urg { font-size: 16px; font-weight: 600; color: #FFD27A; margin-left: 10px; }
+.shop-meta { font-size: 22px; margin-top: 4px; }
+.shop-comment { font-size: 20px; color: #C9D3E0; margin-top: 4px; }
+.shop-timer { font-size: 17px; color: #9FB0C4; margin-top: 6px; }
+.shop-actions button { min-width: 230px; min-height: 96px; font-size: 26px; font-weight: 700; border-radius: 14px; border: 0; background: #2066B0; color: #fff; }
+.shop-btn-ok { background: #16755A !important; }
+.shop-empty { font-size: 34px; text-align: center; color: #9FB0C4; margin-top: 80px; }
+.shop-error { background: #F0371B; color: #fff; padding: 12px; border-radius: 10px; font-size: 20px; margin-bottom: 12px; }
+.shop-undo { position: fixed; left: 0; right: 0; bottom: 48px; margin: 0 auto; width: fit-content; background: #F3F6F9; color: #0E141C; border-radius: 14px; padding: 14px 18px; display: flex; gap: 16px; align-items: center; font-size: 20px; }
+.shop-undo button { font-size: 20px; padding: 10px 16px; border-radius: 10px; background: #0E141C; color: #fff; border: 0; }
+.shop-foot { position: fixed; left: 0; right: 0; bottom: 0; padding: 14px; text-align: center; font-size: 24px; background: #0A1017; color: #C9D3E0; border-top: 1px solid #263242; }
+
+/* Экран для клиентов: тёмный, только просмотр */
+.office { min-height: 100vh; background: #0E141C; color: #F3F6F9; padding: 20px 28px; }
+.office-head { display: flex; align-items: center; gap: 24px; border-bottom: 1px solid #263242; padding-bottom: 12px; }
+.office-title { font-size: 40px; font-weight: 700; flex: 1; }
+.office-clock { font-size: 34px; color: #9FB0C4; font-variant-numeric: tabular-nums; }
+.office-sound { background: #172131; color: #C9D3E0; border: 1px solid #263242; font-size: 16px; }
+.office-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; }
+.office-col h2 { font-size: 30px; color: #C9D3E0; margin-bottom: 14px; }
+.office-col-ready h2 { color: #6FE0B5; }
+.office-item { font-size: 40px; font-weight: 600; padding: 14px 18px; background: #172131; border-radius: 12px; margin-bottom: 10px; }
+.office-time { font-size: 22px; color: #9FB0C4; font-weight: 400; margin-left: 10px; }
+.office-item-ready { background: #16755A; font-size: 48px; }
+.office-empty { font-size: 24px; color: #6B7A8C; padding: 10px 0; }
+.office-error { font-size: 26px; color: #FFB4AB; margin-top: 30px; }
