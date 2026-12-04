@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import PinGate from '../components/PinGate';
-import { api, type Order, minutesAgo, timeHM, URGENCY_LABEL } from '../lib/queue';
+import { api, type Order, minutesAgo, formatAge, timeHM, URGENCY_LABEL } from '../lib/queue';
 import { useQueueSync, useWakeLock, useClock } from '../lib/hooks';
 import { beep } from '../lib/sound';
 
@@ -86,7 +86,7 @@ function Shop({ pin }: { pin: string }) {
               <div className="shop-name">№{o.number} · {o.client_name} <span className="shop-urg">{URGENCY_LABEL[o.urgency]}</span></div>
               <div className="shop-meta meta-row"><span>{o.ceilings_count} шт</span><span>{o.area_m2} м²</span><span>до {timeHM(o.deadline)}</span>{(soon || late) && <span className="shop-soon">срок близко!</span>}</div>
               {o.comment && <div className="shop-comment">{o.comment}</div>}
-              <div className="shop-timer">висит {minutesAgo(o.created_at)} мин</div>
+              <div className="shop-timer">висит {formatAge(minutesAgo(o.created_at))}</div>
             </div>
             <div className="shop-actions">
               {o.status === 'in_queue' && <button className="shop-btn" onClick={() => move(o, 'in_work')}>В работе</button>}

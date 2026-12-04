@@ -73,6 +73,17 @@ export function minutesAgo(iso: string): number {
   return Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
 }
 
+// Длительность для людей: «42 мин», «18 ч 5 мин», «2 дн 3 ч».
+export function formatAge(minutes: number): string {
+  if (minutes < 60) return `${minutes} мин`;
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  if (hours < 24) return rest ? `${hours} ч ${rest} мин` : `${hours} ч`;
+  const days = Math.floor(hours / 24);
+  const h = hours % 24;
+  return h ? `${days} дн ${h} ч` : `${days} дн`;
+}
+
 // Настройки администратора
 export const adminApi = {
   setupNeeded: () => rpc<boolean>('admin_setup_needed', {}),
