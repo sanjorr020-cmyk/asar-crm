@@ -76,6 +76,20 @@ button.ghost { background: transparent; border-color: transparent; color: var(--
 .shop-undo button { font-size: 20px; padding: 10px 16px; border-radius: 10px; background: #0E141C; color: #fff; border: 0; }
 .shop-foot { position: fixed; left: 0; right: 0; bottom: 0; padding: 14px; text-align: center; font-size: 24px; background: #0A1017; color: #C9D3E0; border-top: 1px solid #263242; }
 
+/* Телефон: текст во всю ширину, кнопка под ним, без перекрытий */
+@media (max-width: 640px) {
+  .shop { padding: 12px 12px 90px; }
+  .shop-title { font-size: 26px; }
+  .shop-clock { font-size: 24px; }
+  .shop-row { flex-wrap: wrap; gap: 12px 14px; padding: 14px; }
+  .shop-pos { font-size: 30px; min-width: 32px; }
+  .shop-info { flex: 1 1 0; min-width: 0; }
+  .shop-name { font-size: 24px; }
+  .shop-meta { font-size: 18px; }
+  .shop-actions { width: 100%; }
+  .shop-actions button { width: 100%; min-width: 0; min-height: 72px; font-size: 24px; }
+}
+
 /* Экран для клиентов: тёмный, только просмотр */
 .office { min-height: 100vh; background: #0E141C; color: #F3F6F9; padding: 20px 28px; }
 .office-head { display: flex; align-items: center; gap: 24px; border-bottom: 1px solid #263242; padding-bottom: 12px; }
