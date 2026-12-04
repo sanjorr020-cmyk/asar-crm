@@ -1,1 +1,0 @@
-{"root":["./src/App.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/AdminSettings.tsx","./src/components/OrderModal.tsx","./src/components/PinGate.tsx","./src/lib/hooks.ts","./src/lib/queue.ts","./src/lib/sound.ts","./src/lib/supabase.ts","./src/pages/ManagerPage.tsx","./src/pages/OfficePage.tsx","./src/pages/ShopPage.tsx","./vite.config.ts"],"version":"5.9.3"}
