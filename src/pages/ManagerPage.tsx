@@ -44,7 +44,7 @@ function Manager({ pin }: { pin: string }) {
     const next = arrayMove(queue, oldIndex, newIndex);
     setOrders([...next, ...orders.filter((o) => o.status !== 'in_queue' && o.status !== 'in_work')]);
     try {
-      await api.managerReorder(pin, next.filter((o) => o.status === 'in_queue').map((o) => o.id));
+      await api.managerReorder(pin, next.map((o) => o.id));
     } catch (err) { setError((err as Error).message); load(); }
   }
 
