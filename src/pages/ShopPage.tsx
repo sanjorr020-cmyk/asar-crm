@@ -88,7 +88,7 @@ function Shop({ pin }: { pin: string }) {
             </div>
             <div className="shop-actions">
               {o.status === 'in_queue' && <button className="shop-btn" onClick={() => move(o, 'in_work')}>В работе</button>}
-              {o.status === 'in_work' && <button className="shop-btn shop-btn-ok" onClick={() => move(o, 'ready')}>✅ Готово</button>}
+              {o.status === 'in_work' && <button className="shop-btn shop-btn-ok" onClick={() => move(o, 'ready')}>Готово</button>}
             </div>
           </div>
         );

@@ -29,6 +29,9 @@ button.ghost { background: transparent; border-color: transparent; color: var(--
 .qrow { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-left: 6px solid #9AA6B2; border-radius: 10px; background: #fff; margin-bottom: 8px; }
 .qrow.row-warn { border-left-color: #E0A21C; background: #FFFBEF; }
 .qrow.row-danger { border-left-color: var(--danger); background: #FFF4F2; }
+.urg-label { color: var(--muted); }
+.qrow.row-warn .urg-label { color: var(--warn); font-weight: 600; }
+.qrow.row-danger .urg-label { color: var(--danger); font-weight: 600; }
 .qrow.dragging { box-shadow: 0 6px 18px rgba(0,0,0,.12); }
 .qmain { flex: 1; min-width: 0; }
 .drag-handle { cursor: grab; border: 0; background: transparent; color: var(--muted); padding: 4px 6px; touch-action: none; }
@@ -42,13 +45,15 @@ button.ghost { background: transparent; border-color: transparent; color: var(--
 .shop-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #263242; padding-bottom: 10px; margin-bottom: 14px; }
 .shop-title { font-size: 34px; font-weight: 700; }
 .shop-clock { font-size: 34px; font-variant-numeric: tabular-nums; color: #9FB0C4; }
-.shop-row { display: flex; gap: 18px; align-items: center; background: #172131; border: 1px solid #263242; border-left: 10px solid #4B5B70; border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; }
+.shop-row { display: flex; gap: 18px; align-items: center; background: #172131; border: 1px solid #263242; border-left: 10px solid #6B7A8C; border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; }
 .shop-row.shop-warn { border-left-color: #E0A21C; }
 .shop-row.shop-danger { border-left-color: #F0371B; background: #2A1A1C; }
 .shop-pos { font-size: 46px; font-weight: 700; min-width: 56px; text-align: center; color: #9FB0C4; }
 .shop-info { flex: 1; min-width: 0; }
 .shop-name { font-size: 30px; font-weight: 700; }
-.shop-urg { font-size: 16px; font-weight: 600; color: #FFD27A; margin-left: 10px; }
+.shop-urg { font-size: 16px; font-weight: 600; color: #9FB0C4; margin-left: 10px; }
+.shop-row.shop-warn .shop-urg { color: #FFD27A; }
+.shop-row.shop-danger .shop-urg { color: #FF8A7A; }
 .shop-meta { font-size: 22px; margin-top: 4px; }
 .shop-comment { font-size: 20px; color: #C9D3E0; margin-top: 4px; }
 .shop-timer { font-size: 17px; color: #9FB0C4; margin-top: 6px; }

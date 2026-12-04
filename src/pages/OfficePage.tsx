@@ -52,7 +52,7 @@ export default function OfficePage() {
           ))}
         </section>
         <section className="office-col office-col-ready">
-          <h2>✅ Готов</h2>
+          <h2>Готов</h2>
           {ready.length === 0 && <div className="office-empty">Пока никого</div>}
           {ready.map((r) => (
             <div key={r.number} className="office-item office-item-ready">№ {r.number} · {r.first_name}</div>
