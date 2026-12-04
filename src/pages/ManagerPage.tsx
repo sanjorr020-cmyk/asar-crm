@@ -107,7 +107,7 @@ function Row({ order: o, index, onEdit, onCancel }: { order: Order; index: numbe
       <button className="drag-handle" aria-label="Перетащить" {...attributes} {...listeners}>⋮⋮</button>
       <div className="qmain">
         <div><b>{index + 1}. №{o.number} · {o.client_name}</b> <span className="urg-label small">{URGENCY_LABEL[o.urgency]}</span></div>
-        <div className="small">{o.ceilings_count} шт · {o.area_m2} м² · до {timeHM(o.deadline)}{o.status === 'in_work' ? ' · в работе' : ''}</div>
+        <div className="small meta-row"><span>{o.ceilings_count} шт</span><span>{o.area_m2} м²</span><span>до {timeHM(o.deadline)}</span>{o.status === 'in_work' && <span>в работе</span>}</div>
         {o.comment && <div className="small muted">{o.comment}</div>}
       </div>
       <div className="row">

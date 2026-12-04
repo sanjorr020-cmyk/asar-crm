@@ -82,7 +82,7 @@ function Shop({ pin }: { pin: string }) {
             <div className="shop-pos">{i + 1}</div>
             <div className="shop-info">
               <div className="shop-name">№{o.number} · {o.client_name} <span className="shop-urg">{URGENCY_LABEL[o.urgency]}</span></div>
-              <div className="shop-meta">{o.ceilings_count} шт · {o.area_m2} м² · до {timeHM(o.deadline)} {soon || late ? '· срок близко!' : ''}</div>
+              <div className="shop-meta meta-row"><span>{o.ceilings_count} шт</span><span>{o.area_m2} м²</span><span>до {timeHM(o.deadline)}</span>{(soon || late) && <span className="shop-soon">срок близко!</span>}</div>
               {o.comment && <div className="shop-comment">{o.comment}</div>}
               <div className="shop-timer">висит {minutesAgo(o.created_at)} мин</div>
             </div>

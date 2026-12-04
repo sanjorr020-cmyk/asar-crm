@@ -29,6 +29,8 @@ button.ghost { background: transparent; border-color: transparent; color: var(--
 .qrow { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-left: 6px solid #9AA6B2; border-radius: 10px; background: #fff; margin-bottom: 8px; }
 .qrow.row-warn { border-left-color: #E0A21C; background: #FFFBEF; }
 .qrow.row-danger { border-left-color: var(--danger); background: #FFF4F2; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.shop-soon { color: #FF8A7A; font-weight: 600; }
 .urg-label { color: var(--muted); }
 .qrow.row-warn .urg-label { color: var(--warn); font-weight: 600; }
 .qrow.row-danger .urg-label { color: var(--danger); font-weight: 600; }
